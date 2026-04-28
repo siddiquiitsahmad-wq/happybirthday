@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Frame 💕</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+  font-family:'Georgia', serif;
+  background:linear-gradient(160deg,#fde2e4,#e0e7ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  overflow:hidden; /* ❌ scroll band */
+  text-align:center;
+}
+
+/* Image perfect fit */
+.center-img{
+  max-width:90%;
+  max-height:65vh; /* 👈 screen ke andar fit */
+  height:auto;
+  width:auto;
+  border-radius:20px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.25);
+  object-fit:contain;
+}
+
+/* Button just below */
+.next-btn{
+  margin-top:15px;
+  padding:10px 30px;
+  font-size:1em;
+  background:#ff5f9e;
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,0,0.25);
+}
+
+.next-btn:hover{
+  background:#ff3f8b;
+}
+
+.floating{
+  position: fixed;
+  top: -10%;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index:1;
+}
+
+@keyframes fall{
+  from { transform: translateY(-10vh) rotate(0deg); opacity:1; }
+  to { transform: translateY(110vh) rotate(360deg); opacity:0; }
+}
+
+.sparkle{
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 12px white;
+  animation: sparkle 2.5s infinite;
+  z-index:1;
+}
+@keyframes sparkle{
+  0%,100% { opacity:0; transform:scale(0.4); }
+  50% { opacity:1; transform:scale(1.4); }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="Aaj_Se_Teri_-_Lyrical___Padman___Akshay_Kumar_&_Radhika_Apte___Arijit_Singh___Amit_Trivedi_M4A_48kbps.m4a">
+</audio>
+
+<img src="qwee.jpeg" class="center-img">
+
+<button class="next-btn" onclick="location.href='index.html'">
+  Finish 💖
+</button>
+<script>
+const emojis=["💖","✨","🌸","💫","🦋","💕","💖","✨","🌸","💫","🦋","💕","💖","✨","🌸","💫","🦋"];
+for(let i=0;i<25;i++){
+  let e=document.createElement("div");
+  e.className="floating";
+  e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(18+Math.random()*20)+"px";
+  e.style.animationDuration=(5+Math.random()*6)+"s";
+  document.body.appendChild(e);
+}
+for(let i=0;i<30;i++){
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>

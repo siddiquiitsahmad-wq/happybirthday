@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHO’S HER ?? 💕</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  font-family:'Georgia', serif;
+  background:linear-gradient(160deg,#fde2e4,#e0e7ff);
+  color:#333;
+  height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+/* Floating Emojis */
+.floating{
+  position:fixed;
+  top:-10%;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+  opacity:0.9;
+  z-index:1;
+}
+
+@keyframes floatUp{
+  from{ transform:translateY(110vh) rotate(0deg); opacity:1; }
+  to{ transform:translateY(-10vh) rotate(360deg); opacity:0; }
+}
+
+/* Sparkles */
+.sparkle{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 12px white;
+  animation:sparkle 2.5s infinite;
+  z-index:1;
+}
+
+@keyframes sparkle{
+  0%,100%{ opacity:0; transform:scale(0.5); }
+  50%{ opacity:1; transform:scale(1.3); }
+}
+
+/* Main Container */
+.container{
+  position:relative;
+  z-index:2;
+  padding:50px 20px 80px;
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+}
+
+/* Vinyl */
+.vinyl{
+  font-size:70px;
+  animation:spin 6s linear infinite;
+}
+
+@keyframes spin{
+  to{ transform:rotate(360deg); }
+}
+
+h1{
+  font-size:3em;
+  color:#ff5f9e;
+  margin:20px 0;
+}
+
+/* Message Box */
+.message{
+  width:100%;
+  margin:30px auto;
+  font-size:1.15em;
+  background:rgba(255,255,255,0.7);
+  padding:25px;
+  border-radius:25px;
+  min-height:300px;
+  text-align:left;
+  line-height:1.7;
+  white-space:pre-line;
+}
+
+/* Button */
+.next-btn{
+  margin-top:30px;
+  padding:12px 30px;
+  font-size:1.1em;
+  background:#ff5f9e;
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.next-btn:hover{
+  background:#ff3f8b;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  h1{ font-size:2em; }
+  .vinyl{ font-size:55px; }
+  .message{
+    font-size:1em;
+    padding:18px;
+    min-height:260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="Aaj_Se_Teri_-_Lyrical___Padman___Akshay_Kumar_&_Radhika_Apte___Arijit_Singh___Amit_Trivedi_M4A_48kbps.m4a">
+</audio>
+
+<div class="container">
+  <div class="vinyl">💿</div>
+  <h1>UMHH FOR YOU !!! ?</h1>
+
+  <div class="message" id="typing"></div>
+
+  <button class="next-btn" onclick="location.href='page2.html'">
+    Next ➜
+  </button>
+</div>
+
+<script>
+document.addEventListener("click", function () {
+  const music = document.getElementById("bgMusic");
+  music.play().catch(() => {});
+}, { once: true });
+
+let i = 0;
+
+/* TEXT */
+const text = `Hey you,
+ARE YOU A MAJESTIC?
+I MEAN YOU DON’T BELIEVE
+ITS HER BIRTHDAY
+HAPPY BIRTHDAY JAVERIA
+ITS ONE OF THE BESTEST FEMALE FRIEND THAT I EVER HAD
+I AM BLESSED WITH MANY THINGS BUT HAVING YOU ITS MY ONE OF THE FLEX AND IM
+BLESSED
+YOU ARE ONE OF MY FRIEND WHO,S
+YOU ARE ALWAYS BEING THERE FOR ME WHENEVER I NEED YOU YOU ARE THERE FOR ME
+YOU ARE THAT ONE WHO,S THERE FOR ME
+YOU ARE THE BEST
+YOU KNOW WHAT
+WHAT,S THE MOST BEAUTIFUL THING ABOUT YOU
+ITS YOUR KINDNESS AND NEVER JUDGING PEOPLE
+YOU ARE SO KIND JAVERIA
+WE HAD SO MUCH FUN
+WE DID LOTS OF FUNS 
+ AND SOME CRAZY MOMENTS IN GC
+THOSE MOMENT AND MEMORIES IS HARD TO FORGOT 
+AND WE CAN DO  MORE FUNS TOGETHER IN GC
+
+AND OUR FRIENDSHIP NEVER GONNA END NO MATTER WHAT HAPPENED
+
+AND YOU WILL BE IN MY LAST 7 MIN CAUSE YOU ARE SO AMAZING
+YOU ARE SO GOOD
+YOU ARE SO ADORABLE
+YOU ARE SO ANGELIC
+ONCE AGAIN HAPPY BIRTHDAY JAVERIA
+I LOVE YOU YAAR AS A GOOD FRIEND`;
+
+/* Typing Effect */
+function typeText(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 30);
+  }
+}
+typeText();
+
+/* Floating Emojis */
+const emojis=["💖","✨","🌸","💫","🦋","💕","💗"];
+for(let j=0;j<35;j++){
+  let f=document.createElement("div");
+  f.className="floating";
+  f.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=(18+Math.random()*22)+"px";
+  f.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(f);
+}
+
+/* Sparkles */
+for(let k=0;k<30;k++){
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
